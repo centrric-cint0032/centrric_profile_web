@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #014C85;
+  --color-brand-blue-hover: #013b66;
+  --color-brand-bg: #FFFFFF;
+  --color-brand-bg-sec: #F8FAFC;
+  --color-brand-text: #111827;
+  --color-brand-muted: #6B7280;
+  
+  --font-inter: "Inter", sans-serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-brand-bg text-brand-text font-sans antialiased;
+  }
+}
