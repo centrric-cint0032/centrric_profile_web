@@ -1,41 +1,20 @@
-import { motion, AnimatePresence } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import { useEffect } from 'react';
 import {
   ShoppingCart,
   Package,
   Calculator,
   Network,
   ShieldCheck,
-  CheckCircle2,
-  ArrowLeft,
-  ArrowRight,
-  X
+  CheckCircle2
 } from 'lucide-react';
 import bannerImg from '../assets/cen_pos_banner.png';
-import screen1 from '../assets/cen pos screenshots/screenshot1.png';
-import screen2 from '../assets/cen pos screenshots/screenshot2.png';
-import screen3 from '../assets/cen pos screenshots/screenshot3.png';
-import screen4 from '../assets/cen pos screenshots/screenshot4.png';
-import screen5 from '../assets/cen pos screenshots/screenshot5.png';
 
 export function CenPosPage() {
   // Scroll to top on mount
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-
-  const carouselRef = useRef<HTMLDivElement>(null);
-  const [selectedImg, setSelectedImg] = useState<string | null>(null);
-
-  const scroll = (direction: 'left' | 'right') => {
-    if (carouselRef.current) {
-      const scrollAmount = carouselRef.current.clientWidth * 0.75;
-      carouselRef.current.scrollBy({
-        left: direction === 'left' ? -scrollAmount : scrollAmount,
-        behavior: 'smooth'
-      });
-    }
-  };
 
   const capabilities = [
     {
@@ -214,67 +193,6 @@ export function CenPosPage() {
           </div>
         </section>
 
-        {/* Showcase Section */}
-        <section className="py-24 relative overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 flex flex-col md:flex-row justify-between items-end gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="max-w-2xl"
-            >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-6">
-                <span className="text-sm font-medium tracking-wider text-indigo-300 uppercase">Application Showcase</span>
-              </div>
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Experience the Interface</h2>
-              <p className="text-xl text-slate-400 font-light">
-                A sleek, intuitive design ensuring your team can operate at peak efficiency with minimal training.
-              </p>
-            </motion.div>
-            
-            <div className="hidden md:flex gap-4 pb-2">
-              <button onClick={() => scroll('left')} className="p-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-white cursor-pointer active:scale-95">
-                <ArrowLeft className="w-6 h-6" />
-              </button>
-              <button onClick={() => scroll('right')} className="p-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-white cursor-pointer active:scale-95">
-                <ArrowRight className="w-6 h-6" />
-              </button>
-            </div>
-          </div>
-
-          <div className="w-full">
-            <div 
-              ref={carouselRef} 
-              className="flex gap-6 overflow-x-auto snap-x snap-mandatory px-4 sm:px-6 lg:px-8 pb-12 pt-4 [&::-webkit-scrollbar]:hidden"
-              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-            >
-              {[screen5, screen1, screen2, screen3, screen4].map((img, idx) => (
-                <motion.div 
-                  key={idx}
-                  onClick={() => setSelectedImg(img)}
-                  className="w-[80vw] sm:w-[60vw] md:w-[450px] lg:w-[500px] snap-center rounded-2xl overflow-hidden shadow-2xl border border-white/10 shrink-0 relative bg-black/20 cursor-pointer group"
-                >
-                  <img src={img} alt={`Cen POS Screenshot ${idx + 1}`} className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <div className="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-2xl pointer-events-none" />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center pointer-events-none">
-                     <span className="text-white font-medium opacity-0 group-hover:opacity-100 transition-opacity bg-black/50 px-4 py-2 rounded-full backdrop-blur-md">View fullscreen</span>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-            
-            {/* Mobile Arrows */}
-            <div className="flex md:hidden justify-center gap-6 mt-2">
-              <button onClick={() => scroll('left')} className="p-4 rounded-full bg-white/5 active:bg-white/10 border border-white/10 transition-colors text-white cursor-pointer active:scale-95">
-                <ArrowLeft className="w-6 h-6" />
-              </button>
-              <button onClick={() => scroll('right')} className="p-4 rounded-full bg-white/5 active:bg-white/10 border border-white/10 transition-colors text-white cursor-pointer active:scale-95">
-                <ArrowRight className="w-6 h-6" />
-              </button>
-            </div>
-          </div>
-        </section>
-
         {/* Bottom CTA / Closure */}
         <section className="py-24 relative">
           <div className="max-w-4xl mx-auto px-4 text-center">
@@ -294,36 +212,6 @@ export function CenPosPage() {
           </div>
         </section>
       </div>
-
-      {/* Lightbox Overlay */}
-      <AnimatePresence>
-        {selectedImg && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0a0f]/90 backdrop-blur-lg p-4 sm:p-8" 
-            onClick={() => setSelectedImg(null)}
-          >
-            <motion.div 
-              initial={{ scale: 0.9, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="relative max-w-[95vw] max-h-[90vh] rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black/50"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button 
-                onClick={() => setSelectedImg(null)}
-                className="absolute top-4 right-4 p-2 rounded-full bg-black/50 hover:bg-black/80 text-white backdrop-blur-md transition-colors z-10 border border-white/10"
-              >
-                <X className="w-6 h-6" />
-              </button>
-              <img src={selectedImg} alt="Focused Screenshot" className="w-auto h-auto max-w-[95vw] max-h-[90vh] object-contain" />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

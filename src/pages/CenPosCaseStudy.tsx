@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { ArrowLeft, CheckCircle2, LayoutDashboard, Settings, Smartphone, ShieldCheck, Map, Calculator } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import cenPosImg from '../assets/product images/cen.png';
+import cenPosImg from '../assets/cen_pos_banner.png';
 
 export function CenPosCaseStudy() {
   // Scroll to top on load

@@ -1,6 +1,5 @@
 import { Section } from '../layout/Section';
 import { ShieldCheck, ArrowRight } from 'lucide-react';
-import logo from '../../assets/logo.png';
 import { SectionBadge } from '../ui/SectionBadge';
 
 export function About() {
@@ -33,7 +32,7 @@ export function About() {
             {/* Central Node */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
               <div className="w-24 h-24 bg-white rounded-full shadow-[0_0_40px_rgba(255,255,255,0.15)] flex items-center justify-center border-[3px] border-brand-blue/20 relative">
-                <img src={logo} alt="Centrric Logo" className="w-16 h-auto object-contain relative z-10" />
+                <span className="text-sm font-extrabold tracking-tight text-brand-blue relative z-10">Centrric</span>
                 <div className="absolute inset-0 rounded-full bg-white/30 animate-ping" style={{ animationDuration: '3s' }}></div>
               </div>
             </div>

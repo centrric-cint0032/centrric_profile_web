@@ -2,24 +2,13 @@ import { Section } from '../layout/Section';
 import { ArrowRight, Box } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SectionBadge } from '../ui/SectionBadge';
-// import ottoImg from '../../assets/otto.png';
 import cenReport from '../../assets/product images/cen report.png';
-import cen from '../../assets/product images/cen.png';
+import cen from '../../assets/cen_pos_banner.png';
 import cenVansales from '../../assets/product images/cen vansales.png';
 import cenInventory from '../../assets/product images/cen inventory.png';
 
-
-
 export function Products() {
   const products = [
-    // {
-    //   name: 'OTTO Spare Parts Management',
-    //   description: 'Advanced system built on Odoo ERP for inventory, procurement, and workflow automation in spare parts operations.',
-    //   tag: 'Enterprise ERP',
-    //   gradient: 'from-blue-900 to-blue-600',
-    //   image: ottoImg,
-    //   imageClass: 'object-contain'
-    // },
     {
       name: 'Cen POS Ecosystem',
       description: 'Comprehensive Point of Sale ecosystem powered by ERPNext/Frappe for retail and multi-branch businesses.',

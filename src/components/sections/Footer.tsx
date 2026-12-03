@@ -1,5 +1,3 @@
-import logo from '../../assets/logo.png';
-
 const LinkedinIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
@@ -31,7 +29,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8 mb-16">
           <div className="lg:col-span-2">
             <a href="/#home" className="flex items-center mb-8">
-              <img src={logo} alt="Centrric Logo" className="h-10 w-auto object-contain" />
+              <span className="text-2xl font-extrabold tracking-tight text-brand-text">Centrric</span>
             </a>
             <p className="text-brand-muted text-sm max-w-sm mb-8 leading-relaxed">
               Premium ERP consulting, implementation, and digital transformation services. Empowering enterprises to operate with unprecedented efficiency and scale.

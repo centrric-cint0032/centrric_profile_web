@@ -2,7 +2,7 @@ import { Section } from '../layout/Section';
 import { ArrowRight, Globe2 } from 'lucide-react';
 import { SectionBadge } from '../ui/SectionBadge';
 import { Link } from 'react-router-dom';
-import cenPosImg from '../../assets/product images/cen.png'; // We can use the existing cen-pos image as a background/feature
+import cenPosImg from '../../assets/cen_pos_banner.png';
 
 export function CaseStudies() {
   return (

@@ -2,14 +2,12 @@ import { Section } from '../layout/Section';
 import { useEffect, useRef } from 'react';
 
 import cadfourLogo from '../../assets/company logos/cadfour.svg';
-import ebkLogo from '../../assets/company logos/ebk.jpeg';
 import ithLogo from '../../assets/company logos/ith.png';
-import enviroLogo from '../../assets/company logos/new_enviro_ logo.jpg';
 
 export function ClientShowcase() {
-  const logos = [cadfourLogo, ebkLogo, ithLogo, enviroLogo];
+  const logos = [cadfourLogo, ithLogo];
   // Repeat the logos enough times to fill a wide screen for the continuous scroll
-  const clients = [...logos, ...logos, ...logos, ...logos, ...logos, ...logos];
+  const clients = [...logos, ...logos, ...logos, ...logos, ...logos, ...logos, ...logos, ...logos];
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

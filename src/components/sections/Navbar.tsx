@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BookDemoButton } from '../ui/BookDemoButton';
-import logo from '../../assets/logo.png';
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -33,7 +32,7 @@ export function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
         <a href="/#home" className="flex items-center">
-          <img src={logo} alt="Centrric Logo" className="h-8 md:h-10 w-auto object-contain" />
+          <span className="text-2xl font-extrabold tracking-tight text-brand-text">Centrric</span>
         </a>
 
         {/* Desktop Nav */}
