@@ -1,95 +1,11 @@
-import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { BookDemoButton } from '../ui/BookDemoButton';
+import { useState } from 'react';
+import { A } from '../home/assets';
+import { DemoLink, HL } from '../home/links';
 
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navLinks = [
-    { name: 'Home', href: '/#home' },
-    { name: 'About', href: '/#about' },
-    { name: 'ERP Modules', href: '/#modules' },
-    { name: 'Products', href: '/#products' },
-    { name: 'Industries', href: '/#industries' },
-    { name: 'Case Studies', href: '/#case-studies' },
-    { name: 'Blog', href: '/#blog' },
-  ];
-
+  const [menu, setMenu] = useState(false);
+  const v = { menu, toggleMenu: () => setMenu((m) => !m), closeMenu: () => setMenu(false) };
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${isScrolled ? 'bg-white/95 backdrop-blur-md border-gray-100 py-3 shadow-sm' : 'bg-white border-transparent py-5'
-        }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-        <a href="/#home" className="flex items-center">
-          <span className="text-2xl font-extrabold tracking-tight text-brand-text">Centrric</span>
-        </a>
-
-        {/* Desktop Nav */}
-        <nav className="hidden xl:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-sm font-medium text-brand-muted hover:text-brand-text transition-colors"
-            >
-              {link.name}
-            </a>
-          ))}
-        </nav>
-
-        <div className="hidden lg:flex items-center gap-6">
-          <Link to="/contact" className="text-sm font-medium text-brand-text hover:text-brand-blue transition-colors hidden xl:block">
-            Contact
-          </Link>
-          <BookDemoButton variant="primary" size="sm" />
-        </div>
-
-        {/* Mobile Nav Toggle */}
-        <button
-          className="xl:hidden text-brand-text"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle Menu"
-        >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
-
-      {/* Mobile Nav Menu */}
-      {isMobileMenuOpen && (
-        <div className="xl:hidden absolute top-full left-0 w-full bg-white shadow-xl border-t border-gray-100 py-4 px-4 flex flex-col gap-1 max-h-[calc(100vh-80px)] overflow-y-auto">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-brand-text font-medium py-3 px-3 rounded-md hover:bg-gray-50 transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              {link.name}
-            </a>
-          ))}
-          <Link
-            to="/contact"
-            className="text-brand-text font-medium py-3 px-3 rounded-md hover:bg-gray-50 transition-colors"
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            Contact
-          </Link>
-          <div className="px-3 pt-2 pb-4">
-            <BookDemoButton variant="primary" className="w-full justify-center" showIcon={false} />
-          </div>
-        </div>
-      )}
-    </header>
+    <header className="cdh" style={{ position: "fixed", top: "0", left: "0", right: "0", zIndex: 50, background: "rgba(255,255,255,0.88)", backdropFilter: "blur(14px)", borderBottom: "1px solid #EAEEF3", fontFamily: "Inter, system-ui, sans-serif", fontSize: "16px", lineHeight: 1.6, color: "#111827" }}><div className="wrap" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", height: "72px" }}><HL href="#top" style={{ display: "flex", alignItems: "center", minHeight: "44px" }}><img src={A.logo} alt="Centrric" style={{ width: "128px", height: "auto" }} /></HL><nav className="links" aria-label="Main"><HL href="#about">About</HL><HL href="#modules">ERP Modules</HL><HL href="#products">Products</HL><HL href="#services">Services</HL><HL href="#industries">Industries</HL><HL href="#stories">Client Stories</HL><HL href="#work">Case Study</HL><HL href="#careers">Careers</HL></nav><DemoLink className="navcta lift" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "10px", borderRadius: "12px", fontWeight: 600, textDecoration: "none", boxSizing: "border-box", minHeight: "44px", padding: "0 20px", background: "#014C85", color: "#FFFFFF", fontSize: "15px" }}>{"Book a Free Demo "}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none" }}><path d="M5 12h14M13 6l6 6-6 6"></path></svg></DemoLink><button className="menubtn" onClick={v.toggleMenu} aria-expanded={v.menu} style={{ alignItems: "center", minHeight: "44px", padding: "0 18px", borderRadius: "12px", border: "1px solid #D5DEE8", background: "#FFFFFF", color: "#111827", fontWeight: 600 }}>Menu</button></div>{v.menu && (<><nav className="wrap" aria-label="Mobile" style={{ display: "flex", flexDirection: "column", paddingBottom: "16px" }}><HL href="#about" onClick={v.closeMenu} style={{ padding: "13px 0", borderTop: "1px solid #EAEEF3", textDecoration: "none", color: "#111827" }}>About</HL><HL href="#modules" onClick={v.closeMenu} style={{ padding: "13px 0", borderTop: "1px solid #EAEEF3", textDecoration: "none", color: "#111827" }}>ERP Modules</HL><HL href="#products" onClick={v.closeMenu} style={{ padding: "13px 0", borderTop: "1px solid #EAEEF3", textDecoration: "none", color: "#111827" }}>Products</HL><HL href="#services" onClick={v.closeMenu} style={{ padding: "13px 0", borderTop: "1px solid #EAEEF3", textDecoration: "none", color: "#111827" }}>Services</HL><HL href="#industries" onClick={v.closeMenu} style={{ padding: "13px 0", borderTop: "1px solid #EAEEF3", textDecoration: "none", color: "#111827" }}>Industries</HL><HL href="#stories" onClick={v.closeMenu} style={{ padding: "13px 0", borderTop: "1px solid #EAEEF3", textDecoration: "none", color: "#111827" }}>Client Stories</HL><HL href="#work" onClick={v.closeMenu} style={{ padding: "13px 0", borderTop: "1px solid #EAEEF3", textDecoration: "none", color: "#111827" }}>Case Study</HL><HL href="#careers" onClick={v.closeMenu} style={{ padding: "13px 0", borderTop: "1px solid #EAEEF3", textDecoration: "none", color: "#111827" }}>Careers</HL><DemoLink onClick={v.closeMenu} style={{ padding: "13px 0", borderTop: "1px solid #EAEEF3", textDecoration: "none", color: "#111827" }}>Book a Free Demo</DemoLink></nav></>)}</header>
   );
 }

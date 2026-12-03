@@ -1,0 +1,7 @@
+import { A } from './assets';
+
+export function Clients() {
+  return (
+    <section className="wrap" aria-label="Businesses we work with" style={{ paddingTop: "clamp(56px, 6vw, 80px)", paddingBottom: "clamp(24px, 3vw, 40px)" }}><p style={{ textAlign: "center", fontSize: "14px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#5B6678", paddingBottom: "22px" }}>Businesses we work with</p><div className="logos"><div style={{ background: "#FFFFFF", border: "1px solid #E6ECF3", padding: "18px", boxSizing: "border-box", borderRadius: "22px", height: "116px", display: "flex", alignItems: "center", justifyContent: "center" }}><img src={A.cadfour} alt="Cadfour Supplies" style={{ maxWidth: "150px", maxHeight: "74px" }} /></div><div style={{ background: "#FFFFFF", border: "1px solid #E6ECF3", padding: "18px", boxSizing: "border-box", borderRadius: "22px", height: "116px", display: "flex", alignItems: "center", justifyContent: "center" }}><img src={A.ith} alt="Client logo" style={{ width: "76px", height: "76px", borderRadius: "16px" }} /></div><div style={{ border: "2px dashed #B6C4D4", borderRadius: "22px", height: "116px", display: "flex", alignItems: "center", justifyContent: "center", color: "#5B6678" }}>[Client logo 3]</div><div style={{ border: "2px dashed #B6C4D4", borderRadius: "22px", height: "116px", display: "flex", alignItems: "center", justifyContent: "center", color: "#5B6678" }}>[Client logo 4]</div></div></section>
+  );
+}
